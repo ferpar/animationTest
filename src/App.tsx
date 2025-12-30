@@ -6,6 +6,7 @@ import {
     generateCirclePositions,
     useCircleData,
 } from "./useCircleData";
+import { motion } from "motion/react";
 
 const circleSize = 20;
 
@@ -55,20 +56,25 @@ function App() {
                             margins.top +
                             circlePositions[i]?.yRatio *
                                 (height - 2 * margins.bottom);
+                        const circleColor =
+                            circleData.status === "alert" ? "red" : "white";
+                        const circleRadius = circleData?.activity * circleSize
                         return (
-                            <circle
+                            <motion.circle
                                 key={i}
-                                r={circleData?.activity * circleSize}
+                                r={circleRadius}
                                 cx={circleX}
                                 cy={circleY}
-                                style={{
-                                    transition: "r 1000ms",
+                                fill={circleColor}
+                                transition={{
+                                    type: "spring",
+                                    stiffness: 130,
+                                    damping: 12,
                                 }}
-                                fill={
-                                    circleData.status === "alert"
-                                        ? "red"
-                                        : "white"
-                                }
+                                animate={{
+                                    r: circleRadius,
+                                    fill: circleColor,
+                                }}
                             />
                         );
                     })}
